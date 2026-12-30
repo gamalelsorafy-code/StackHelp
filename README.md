@@ -60,7 +60,7 @@ flutter build apk --release
 The Android template uses the debug signing identity for locally installable release-mode builds. Configure your own release signing identity before distributing through a store.
 
 A local debug preview, when available, is in `artifacts/stackhelp-debug.apk`.
-The [GitHub workflow](https://github.com/gamalelsorafy-code/StackHelp/actions) produces the release APK as a build artifact. APK files are excluded from Git by default. See [delivery status](DELIVERY.md) for the current Firebase and verification status.
+Download the [Android demo APK](https://github.com/gamalelsorafy-code/StackHelp/releases/download/v1.0.0-demo.1/stackhelp-release.apk) from the [GitHub pre-release](https://github.com/gamalelsorafy-code/StackHelp/releases/tag/v1.0.0-demo.1). The [GitHub workflow](https://github.com/gamalelsorafy-code/StackHelp/actions) also produces release APK artifacts. See [delivery status](DELIVERY.md) for Firebase and verification status.
 
 ## Project layout
 
