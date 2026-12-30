@@ -12,3 +12,4 @@ android/key.properties
 local-config.json
 *.iml
 artifacts/*.apk
+artifacts/*.zip
