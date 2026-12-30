@@ -92,6 +92,45 @@ class StackApi {
                   (a['answer_count'] as num? ?? 0) * 2));
   }
 
+  Future<List<Json>> weeklyDigest(List<String> tags, {DateTime? now}) async {
+    final end = now ?? DateTime.now();
+    final start = end.subtract(const Duration(days: 7));
+    final from = start.millisecondsSinceEpoch ~/ 1000;
+    final until = end.millisecondsSinceEpoch ~/ 1000;
+    final questionsById = <int, Json>{};
+    final uniqueTags = tags.toSet().toList();
+    for (var i = 0; i < uniqueTags.length; i += 4) {
+      final results = await Future.wait(uniqueTags.skip(i).take(4).map(
+            (tag) => fetch('/questions', {
+              'tagged': tag,
+              'sort': 'votes',
+              'order': 'desc',
+              'fromdate': from,
+              'todate': until,
+              'pagesize': 30,
+            }),
+          ));
+      for (final question in results.expand((items) => items)) {
+        final id = question['question_id'];
+        final created = question['creation_date'];
+        if (id is int &&
+            created is num &&
+            created >= from &&
+            created <= until) {
+          questionsById[id] = question;
+        }
+      }
+    }
+    return questionsById.values.toList()
+      ..sort((a, b) {
+        final score =
+            (b['score'] as num? ?? 0).compareTo(a['score'] as num? ?? 0);
+        return score != 0
+            ? score
+            : (b['creation_date'] as num).compareTo(a['creation_date'] as num);
+      });
+  }
+
   Future<List<Json>> answers(int id) => fetch('/questions/$id/answers', {
         'sort': 'votes',
         'order': 'desc',

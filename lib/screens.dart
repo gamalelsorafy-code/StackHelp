@@ -627,14 +627,29 @@ class _FeedScreenState extends State<FeedScreen> {
               PageTitle(
                 'Your workspace',
                 'Hot questions',
-                action: IconButton(
-                  tooltip: 'Search',
-                  icon: const Icon(Icons.search),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => SearchScreen(store: widget.store),
+                action: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      tooltip: 'Weekly digest',
+                      icon: const Icon(Icons.calendar_view_week_outlined),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              WeeklyDigestScreen(store: widget.store),
+                        ),
+                      ),
                     ),
-                  ),
+                    IconButton(
+                      tooltip: 'Search',
+                      icon: const Icon(Icons.search),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => SearchScreen(store: widget.store),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               if (const bool.fromEnvironment('DEMO_CONTENT'))
@@ -681,6 +696,49 @@ class _FeedScreenState extends State<FeedScreen> {
             ],
           );
         },
+      );
+}
+
+class WeeklyDigestScreen extends StatefulWidget {
+  final StudyStore store;
+  const WeeklyDigestScreen({super.key, required this.store});
+
+  @override
+  State<WeeklyDigestScreen> createState() => _WeeklyDigestScreenState();
+}
+
+class _WeeklyDigestScreenState extends State<WeeklyDigestScreen> {
+  late Future<List<Json>> future;
+
+  @override
+  void initState() {
+    super.initState();
+    reload();
+  }
+
+  void reload() {
+    future = api.weeklyDigest(widget.store.followed);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Weekly digest')),
+        body: Column(
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text(
+                  'Top questions from your followed tags in the past 7 days.'),
+            ),
+            Expanded(
+              child: AsyncList(
+                future: future,
+                retry: () => setState(reload),
+                item: (q) => QuestionCard(q, widget.store),
+              ),
+            ),
+          ],
+        ),
       );
 }
 

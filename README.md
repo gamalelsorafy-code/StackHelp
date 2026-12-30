@@ -43,7 +43,7 @@ flutter run --dart-define-from-file=local-config.json
 flutter build apk --release --dart-define-from-file=local-config.json
 ```
 
-Cloud services require a configured Firebase project and account. The app stores profile preferences under `users/{uid}` and bookmarks and notes in the corresponding subcollections. Weekly digest opt-in subscribes the device to the `weekly_digest` messaging topic. The app does not schedule a server-side campaign. The published APK uses local demo mode.
+Cloud services require a configured Firebase project and account. The app stores profile preferences under `users/{uid}` and bookmarks and notes in the corresponding subcollections. Weekly digest opt-in subscribes the device to the `weekly_digest` messaging topic. The home screen's calendar button opens a ranked list of questions from followed tags created in the past seven days. The project's Firebase Messaging campaign sends a weekly reading reminder to that topic. The original GitHub pre-release uses local demo mode.
 
 ## Stack Exchange API
 
