@@ -25,7 +25,7 @@ flutter run --dart-define=DEMO_CONTENT=true
 
 ## Firebase
 
-Create a Firebase project and register the Android application ID `com.stackhelp.stackhelp`. Enable email/password and Google authentication, Cloud Firestore, and Cloud Messaging for your project. Supply your Android app's Firebase values using a local JSON file, for example
+The Android application ID is `com.stackhelp.stackhelp`. Supply your Android app's Firebase values using a local JSON file, for example
 
 ```json
 {
@@ -43,7 +43,7 @@ flutter run --dart-define-from-file=local-config.json
 flutter build apk --release --dart-define-from-file=local-config.json
 ```
 
-Google sign-in also needs the Android app and its signing certificate registered in the Firebase project. Cloud services require your own project and account. The app stores profile preferences under `users/{uid}` and bookmarks and notes in the corresponding subcollections. Weekly digest opt-in subscribes the device to the `weekly_digest` messaging topic. A project operator can schedule messages to that topic in Firebase Cloud Messaging. The app does not schedule a server-side campaign.
+Cloud services require a configured Firebase project and account. The app stores profile preferences under `users/{uid}` and bookmarks and notes in the corresponding subcollections. Weekly digest opt-in subscribes the device to the `weekly_digest` messaging topic. The app does not schedule a server-side campaign. The published APK uses local demo mode.
 
 ## Stack Exchange API
 
@@ -60,7 +60,7 @@ flutter build apk --release
 The Android template uses the debug signing identity for locally installable release-mode builds. Configure your own release signing identity before distributing through a store.
 
 A local debug preview, when available, is in `artifacts/stackhelp-debug.apk`.
-APK files are excluded from Git because debug builds can exceed GitHub's file-size limit. The GitHub workflow produces the release APK as a build artifact.
+The [GitHub workflow](https://github.com/gamalelsorafy-code/StackHelp/actions) produces the release APK as a build artifact. APK files are excluded from Git by default. See [delivery status](DELIVERY.md) for the current Firebase and verification status.
 
 ## Project layout
 
